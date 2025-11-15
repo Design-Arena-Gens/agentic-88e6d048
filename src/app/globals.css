@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface: #04060d;
+  --surface-muted: #080b16;
+  --surface-raised: rgba(20, 28, 48, 0.6);
+  --surface-border: rgba(119, 144, 196, 0.18);
+  --surface-highlight: rgba(79, 154, 255, 0.25);
+  --surface-glow: radial-gradient(
+    circle at 20% 20%,
+    rgba(66, 161, 255, 0.18),
+    transparent 45%
+  );
+  --foreground: #f6f7fb;
+  --muted: #a7b3ce;
+  --accent: #5da9ff;
+  --accent-strong: #7ac4ff;
+  --accent-soft: rgba(125, 182, 255, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--surface);
+  --color-surface: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-glow: var(--surface-glow);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-sans), "Inter", -apple-system, sans-serif;
+  --font-serif: var(--font-serif), "EB Garamond", serif;
+}
+
+body {
+  background: radial-gradient(
+      120% 120% at 15% 15%,
+      rgba(70, 127, 255, 0.12),
+      transparent
+    ),
+    radial-gradient(
+      120% 100% at 80% 20%,
+      rgba(140, 181, 255, 0.08),
+      transparent
+    ),
+    var(--surface);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 168, 255, 0.5) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    rgba(93, 169, 255, 0.85),
+    rgba(130, 199, 255, 0.65)
+  );
+  border-radius: 9999px;
+}
